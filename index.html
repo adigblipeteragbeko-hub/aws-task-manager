@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>AWS Task Manager</h1>
+    <p class="subtitle">Advanced Task Management System</p>
+
+    <div class="form-box">
+        <input type="text" id="taskInput" placeholder="Enter task title">
+
+        <select id="categoryInput">
+            <option value="Work">Work</option>
+            <option value="Academic">Academic</option>
+            <option value="Personal">Personal</option>
+        </select>
+
+        <select id="priorityInput">
+            <option value="High">High Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="Low">Low Priority</option>
+        </select>
+
+        <button onclick="addTask()">Add Task</button>
+    </div>
+
+    <div class="filter-box">
+        <label>Filter by Category:</label>
+        <select id="filterCategory" onchange="displayTasks()">
+            <option value="All">All</option>
+            <option value="Work">Work</option>
+            <option value="Academic">Academic</option>
+            <option value="Personal">Personal</option>
+        </select>
+    </div>
+
+    <div id="taskList"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

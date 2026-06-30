@@ -1,6 +1,16 @@
+const API_URL = "https://hss4i2k2mkvwobn62cbkl3i4i40tello.lambda-url.us-east-1.on.aws";
+
 let tasks = [];
 
-function addTask(){
+window.onload = getTasks;
+
+async function getTasks(){
+    const response = await fetch(API_URL);
+    tasks = await response.json();
+    displayTasks();
+}
+
+async function addTask(){
     const title = document.getElementById("taskInput").value;
     const category = document.getElementById("categoryInput").value;
     const priority = document.getElementById("priorityInput").value;
@@ -10,18 +20,20 @@ function addTask(){
         return;
     }
 
-    const task = {
-        id: Date.now(),
-        title: title,
-        category: category,
-        priority: priority,
-        status: "Pending"
-    };
+    await fetch(API_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            title,
+            category,
+            priority
+        })
+    });
 
-    tasks.push(task);
     document.getElementById("taskInput").value = "";
-
-    displayTasks();
+    getTasks();
 }
 
 function displayTasks(){
@@ -50,8 +62,8 @@ function displayTasks(){
             <span class="badge">Status: ${task.status}</span>
 
             <div class="actions">
-                <button onclick="markCompleted(${task.id})">Mark Completed</button>
-                <button onclick="deleteTask(${task.id})">Delete</button>
+                <button onclick="markCompleted('${task.taskId}')">Mark Completed</button>
+                <button onclick="deleteTask('${task.taskId}')">Delete</button>
             </div>
         `;
 
@@ -59,18 +71,31 @@ function displayTasks(){
     });
 }
 
-function markCompleted(id){
-    tasks = tasks.map(task => {
-        if(task.id === id){
-            task.status = "Completed";
-        }
-        return task;
+async function markCompleted(taskId){
+    await fetch(API_URL, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            taskId,
+            status: "Completed"
+        })
     });
 
-    displayTasks();
+    getTasks();
 }
 
-function deleteTask(id){
-    tasks = tasks.filter(task => task.id !== id);
-    displayTasks();
+async function deleteTask(taskId){
+    await fetch(API_URL, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            taskId
+        })
+    });
+
+    getTasks();
 }

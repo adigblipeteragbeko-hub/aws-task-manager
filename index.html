@@ -13,7 +13,11 @@
     <p class="subtitle">Advanced Task Management System</p>
 
     <div class="form-box">
-        <input type="text" id="taskInput" placeholder="Enter task title">
+        <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter task title"
+        >
 
         <select id="categoryInput">
             <option value="Work">Work</option>
@@ -27,11 +31,28 @@
             <option value="Low">Low Priority</option>
         </select>
 
+        <div class="file-upload-box">
+            <label for="fileInput">Attach a file</label>
+
+            <input
+                type="file"
+                id="fileInput"
+                accept=".pdf,.png,.jpg,.jpeg"
+            >
+
+            <small>
+                Allowed file types: PDF, PNG, JPG and JPEG
+            </small>
+
+            <p id="fileStatus"></p>
+        </div>
+
         <button onclick="addTask()">Add Task</button>
     </div>
 
     <div class="filter-box">
-        <label>Filter by Category:</label>
+        <label for="filterCategory">Filter by Category:</label>
+
         <select id="filterCategory" onchange="displayTasks()">
             <option value="All">All</option>
             <option value="Work">Work</option>

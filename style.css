@@ -86,3 +86,36 @@ button:hover{
     opacity: 0.7;
     text-decoration: line-through;
 }
+.file-upload-box {
+    width: 90%;
+    margin: 10px auto;
+    padding: 12px;
+    border: 1px dashed #999;
+    border-radius: 6px;
+    text-align: left;
+    background: #f8f9fa;
+}
+
+.file-upload-box label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #232f3e;
+}
+
+.file-upload-box input[type="file"] {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.file-upload-box small {
+    display: block;
+    color: #666;
+    font-size: 12px;
+}
+
+#fileStatus {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #232f3e;
+}

@@ -8,7 +8,7 @@ let categoryChart = null;
 window.onload = getTasks;
 
 /* =========================================
-   Retrieve Tasks from AWS
+   Retrieve Study Plans from AWS
 ========================================= */
 
 async function getTasks() {
@@ -16,7 +16,7 @@ async function getTasks() {
         const response = await fetch(API_URL);
 
         if (!response.ok) {
-            throw new Error("Unable to retrieve tasks.");
+            throw new Error("Unable to retrieve study plans.");
         }
 
         tasks = await response.json();
@@ -27,25 +27,38 @@ async function getTasks() {
         console.error(error);
 
         document.getElementById("taskList").innerHTML =
-            "<p>Unable to load tasks. Please try again.</p>";
+            "<p>Unable to load study plans. Please try again.</p>";
     }
 }
 
 /* =========================================
-   Create Task
+   Create Study Plan
 ========================================= */
 
 async function addTask() {
-    const titleInput = document.getElementById("taskInput");
-    const categoryInput = document.getElementById("categoryInput");
-    const priorityInput = document.getElementById("priorityInput");
-    const dueDateInput = document.getElementById("dueDateInput");
+    const titleInput =
+        document.getElementById("taskInput");
+
+    const categoryInput =
+        document.getElementById("categoryInput");
+
+    const priorityInput =
+        document.getElementById("priorityInput");
+
+    const dueDateInput =
+        document.getElementById("dueDateInput");
+
     const reminderDateInput =
         document.getElementById("reminderDateInput");
+
     const sharedWithInput =
         document.getElementById("sharedWithInput");
-    const fileInput = document.getElementById("fileInput");
-    const fileStatus = document.getElementById("fileStatus");
+
+    const fileInput =
+        document.getElementById("fileInput");
+
+    const fileStatus =
+        document.getElementById("fileStatus");
 
     const title = titleInput.value.trim();
     const category = categoryInput.value;
@@ -56,7 +69,9 @@ async function addTask() {
     const file = fileInput.files[0];
 
     if (title === "") {
-        alert("Please enter a task title.");
+        alert(
+            "Please enter a study topic, assignment or exam."
+        );
         return;
     }
 
@@ -65,7 +80,9 @@ async function addTask() {
         dueDate &&
         new Date(reminderDate) >= new Date(dueDate)
     ) {
-        alert("The reminder must be set before the due date.");
+        alert(
+            "The study reminder must be set before the study date."
+        );
         return;
     }
 
@@ -73,7 +90,9 @@ async function addTask() {
         sharedWith &&
         !isValidEmail(sharedWith)
     ) {
-        alert("Please enter a valid collaborator email address.");
+        alert(
+            "Please enter a valid study partner email address."
+        );
         return;
     }
 
@@ -86,7 +105,8 @@ async function addTask() {
             "image/jpeg"
         ];
 
-        const maximumFileSize = 3 * 1024 * 1024;
+        const maximumFileSize =
+            3 * 1024 * 1024;
 
         if (!allowedTypes.includes(file.type)) {
             alert(
@@ -97,13 +117,13 @@ async function addTask() {
 
         if (file.size > maximumFileSize) {
             alert(
-                "The selected file must not exceed 3 MB."
+                "The selected study material must not exceed 3 MB."
             );
             return;
         }
 
         fileStatus.textContent =
-            "Preparing file for upload...";
+            "Preparing study material for upload...";
 
         try {
             const base64Data =
@@ -115,39 +135,51 @@ async function addTask() {
                 fileData: base64Data
             };
         } catch (error) {
-            fileStatus.textContent = error.message;
+            fileStatus.textContent =
+                error.message;
+
             return;
         }
     }
 
     try {
         fileStatus.textContent = file
-            ? "Uploading task and attachment..."
-            : "Creating task...";
+            ? "Uploading study plan and material..."
+            : "Creating study plan...";
 
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                title,
-                category,
-                priority,
-                dueDate: dueDate || null,
-                reminderDate: reminderDate || null,
-                sharedWith: sharedWith || null,
-                attachment
-            })
-        });
+        const response = await fetch(
+            API_URL,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body: JSON.stringify({
+                    title,
+                    category,
+                    priority,
+                    dueDate: dueDate || null,
+                    reminderDate:
+                        reminderDate || null,
+                    sharedWith:
+                        sharedWith || null,
+                    attachment
+                })
+            }
+        );
 
         if (!response.ok) {
             const errorResponse =
-                await response.json().catch(() => ({}));
+                await response
+                    .json()
+                    .catch(() => ({}));
 
             throw new Error(
                 errorResponse.message ||
-                "Task creation failed."
+                "Study plan creation failed."
             );
         }
 
@@ -158,7 +190,7 @@ async function addTask() {
         fileInput.value = "";
 
         fileStatus.textContent =
-            "Task created successfully.";
+            "Study plan created successfully.";
 
         await getTasks();
 
@@ -174,34 +206,40 @@ async function addTask() {
 }
 
 /* =========================================
-   Convert Attachment to Base64
+   Convert Study Material to Base64
 ========================================= */
 
 function convertFileToBase64(file) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
+    return new Promise(
+        (resolve, reject) => {
+            const reader =
+                new FileReader();
 
-        reader.onload = () => {
-            const result = reader.result;
-            const base64Data = result.split(",")[1];
+            reader.onload = () => {
+                const result =
+                    reader.result;
 
-            resolve(base64Data);
-        };
+                const base64Data =
+                    result.split(",")[1];
 
-        reader.onerror = () => {
-            reject(
-                new Error(
-                    "The selected file could not be read."
-                )
-            );
-        };
+                resolve(base64Data);
+            };
 
-        reader.readAsDataURL(file);
-    });
+            reader.onerror = () => {
+                reject(
+                    new Error(
+                        "The selected study material could not be read."
+                    )
+                );
+            };
+
+            reader.readAsDataURL(file);
+        }
+    );
 }
 
 /* =========================================
-   Display Tasks
+   Display Study Plans
 ========================================= */
 
 function displayTasks() {
@@ -209,7 +247,9 @@ function displayTasks() {
         document.getElementById("taskList");
 
     const filter =
-        document.getElementById("filterCategory").value;
+        document.getElementById(
+            "filterCategory"
+        ).value;
 
     taskList.innerHTML = "";
 
@@ -217,94 +257,138 @@ function displayTasks() {
         filter === "All"
             ? tasks
             : tasks.filter(
-                task => task.category === filter
+                task =>
+                    task.category === filter
             );
 
     if (filteredTasks.length === 0) {
         taskList.innerHTML =
-            "<p>No tasks available.</p>";
+            "<p>No study plans available.</p>";
+
         return;
     }
 
     filteredTasks.forEach(task => {
-        const div = document.createElement("div");
+        const div =
+            document.createElement("div");
 
         div.className = "task-card";
 
-        const attachmentSection = task.fileUrl
-            ? `
-                <p class="attachment">
-                    <strong>Attachment:</strong>
+        const attachmentSection =
+            task.fileUrl
+                ? `
+                    <p class="attachment">
+                        <strong>
+                            Study Material:
+                        </strong>
 
-                    <a
-                        href="${escapeAttribute(task.fileUrl)}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        ${escapeHtml(
-                            task.fileName ||
-                            "Open attached file"
+                        <a
+                            href="${escapeAttribute(
+                                task.fileUrl
+                            )}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            ${escapeHtml(
+                                task.fileName ||
+                                "Open study material"
+                            )}
+                        </a>
+                    </p>
+                `
+                : `
+                    <p>
+                        <strong>
+                            Study Material:
+                        </strong>
+                        None uploaded
+                    </p>
+                `;
+
+        const dueDateSection =
+            task.dueDate
+                ? `
+                    <p>
+                        <strong>
+                            Study Date:
+                        </strong>
+
+                        ${formatDate(
+                            task.dueDate
                         )}
-                    </a>
-                </p>
-            `
-            : "";
+                    </p>
+                `
+                : `
+                    <p>
+                        <strong>
+                            Study Date:
+                        </strong>
+                        Not set
+                    </p>
+                `;
 
-        const dueDateSection = task.dueDate
-            ? `
-                <p>
-                    <strong>Due date:</strong>
-                    ${formatDate(task.dueDate)}
-                </p>
-            `
-            : `
-                <p>
-                    <strong>Due date:</strong>
-                    Not set
-                </p>
-            `;
+        const reminderSection =
+            task.reminderDate
+                ? `
+                    <p>
+                        <strong>
+                            Study Reminder:
+                        </strong>
 
-        const reminderSection = task.reminderDate
-            ? `
-                <p>
-                    <strong>Reminder:</strong>
-                    ${formatDate(task.reminderDate)}
-                </p>
+                        ${formatDate(
+                            task.reminderDate
+                        )}
+                    </p>
 
-                <p>
-                    <strong>Reminder status:</strong>
-                    ${escapeHtml(
-                        task.reminderStatus ||
-                        "Scheduled"
-                    )}
-                </p>
-            `
-            : `
-                <p>
-                    <strong>Reminder:</strong>
-                    Not set
-                </p>
-            `;
+                    <p>
+                        <strong>
+                            Reminder Status:
+                        </strong>
 
-        const collaborationSection = task.sharedWith
-            ? `
-                <p>
-                    <strong>Shared with:</strong>
-                    ${escapeHtml(task.sharedWith)}
-                </p>
-            `
-            : `
-                <p>
-                    <strong>Shared with:</strong>
-                    Not shared
-                </p>
-            `;
+                        ${escapeHtml(
+                            task.reminderStatus ||
+                            "Scheduled"
+                        )}
+                    </p>
+                `
+                : `
+                    <p>
+                        <strong>
+                            Study Reminder:
+                        </strong>
+                        Not set
+                    </p>
+                `;
+
+        const collaborationSection =
+            task.sharedWith
+                ? `
+                    <p>
+                        <strong>
+                            Study Partner:
+                        </strong>
+
+                        ${escapeHtml(
+                            task.sharedWith
+                        )}
+                    </p>
+                `
+                : `
+                    <p>
+                        <strong>
+                            Study Partner:
+                        </strong>
+                        Not shared
+                    </p>
+                `;
 
         const overdueBadge =
             isTaskOverdue(task)
                 ? `
-                    <span class="badge overdue-badge">
-                        Overdue
+                    <span
+                        class="badge overdue-badge"
+                    >
+                        Study Date Passed
                     </span>
                 `
                 : "";
@@ -312,7 +396,8 @@ function displayTasks() {
         div.innerHTML = `
             <h3
                 class="${
-                    task.status === "Completed"
+                    task.status ===
+                    "Completed"
                         ? "completed"
                         : ""
                 }"
@@ -321,18 +406,27 @@ function displayTasks() {
             </h3>
 
             <span class="badge">
-                Category:
-                ${escapeHtml(task.category)}
+                Course:
+                ${escapeHtml(
+                    task.category
+                )}
             </span>
 
             <span class="badge">
                 Priority:
-                ${escapeHtml(task.priority)}
+                ${escapeHtml(
+                    task.priority
+                )}
             </span>
 
             <span class="badge">
-                Status:
-                ${escapeHtml(task.status)}
+                Progress:
+                ${escapeHtml(
+                    task.status ===
+                    "Completed"
+                        ? "Studied"
+                        : "Upcoming"
+                )}
             </span>
 
             ${overdueBadge}
@@ -344,17 +438,22 @@ function displayTasks() {
 
             <div class="actions">
                 ${
-                    task.status !== "Completed"
+                    task.status !==
+                    "Completed"
                         ? `
                             <button
                                 onclick="markCompleted(
                                     '${task.taskId}'
                                 )"
                             >
-                                Mark Completed
+                                Mark as Studied
                             </button>
                         `
-                        : ""
+                        : `
+                            <span class="badge">
+                                Study Session Completed
+                            </span>
+                        `
                 }
 
                 <button
@@ -362,7 +461,7 @@ function displayTasks() {
                         '${task.taskId}'
                     )"
                 >
-                    Delete
+                    Remove Plan
                 </button>
             </div>
         `;
@@ -372,25 +471,32 @@ function displayTasks() {
 }
 
 /* =========================================
-   Update Task Status
+   Mark Study Session as Completed
 ========================================= */
 
 async function markCompleted(taskId) {
     try {
-        const response = await fetch(API_URL, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                taskId,
-                status: "Completed"
-            })
-        });
+        const response =
+            await fetch(
+                API_URL,
+                {
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        taskId,
+                        status: "Completed"
+                    })
+                }
+            );
 
         if (!response.ok) {
             throw new Error(
-                "Unable to update the task."
+                "Unable to update the study plan."
             );
         }
 
@@ -402,12 +508,12 @@ async function markCompleted(taskId) {
 }
 
 /* =========================================
-   Delete Task
+   Delete Study Plan
 ========================================= */
 
 async function deleteTask(taskId) {
     const shouldDelete = confirm(
-        "Are you sure you want to delete this task?"
+        "Are you sure you want to remove this study plan?"
     );
 
     if (!shouldDelete) {
@@ -415,19 +521,26 @@ async function deleteTask(taskId) {
     }
 
     try {
-        const response = await fetch(API_URL, {
-            method: "DELETE",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                taskId
-            })
-        });
+        const response =
+            await fetch(
+                API_URL,
+                {
+                    method: "DELETE",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        taskId
+                    })
+                }
+            );
 
         if (!response.ok) {
             throw new Error(
-                "Unable to delete the task."
+                "Unable to remove the study plan."
             );
         }
 
@@ -439,41 +552,55 @@ async function deleteTask(taskId) {
 }
 
 /* =========================================
-   Dashboard Statistics
+   Study Dashboard Statistics
 ========================================= */
 
 function updateDashboard() {
-    const totalTasks = tasks.length;
+    const totalTasks =
+        tasks.length;
 
-    const completedTasks = tasks.filter(
-        task => task.status === "Completed"
-    ).length;
+    const completedTasks =
+        tasks.filter(
+            task =>
+                task.status ===
+                "Completed"
+        ).length;
 
-    const pendingTasks = tasks.filter(
-        task => task.status !== "Completed"
-    ).length;
+    const pendingTasks =
+        tasks.filter(
+            task =>
+                task.status !==
+                "Completed"
+        ).length;
 
     const completionRate =
         totalTasks === 0
             ? 0
             : Math.round(
-                (completedTasks / totalTasks) * 100
+                (
+                    completedTasks /
+                    totalTasks
+                ) * 100
             );
 
-    document.getElementById("totalTasks").textContent =
-        totalTasks;
+    document.getElementById(
+        "totalTasks"
+    ).textContent = totalTasks;
 
     document.getElementById(
         "completedTasks"
-    ).textContent = completedTasks;
+    ).textContent =
+        completedTasks;
 
     document.getElementById(
         "pendingTasks"
-    ).textContent = pendingTasks;
+    ).textContent =
+        pendingTasks;
 
     document.getElementById(
         "completionRate"
-    ).textContent = `${completionRate}%`;
+    ).textContent =
+        `${completionRate}%`;
 
     updateStatusChart(
         completedTasks,
@@ -484,7 +611,7 @@ function updateDashboard() {
 }
 
 /* =========================================
-   Status Chart
+   Completed vs Upcoming Chart
 ========================================= */
 
 function updateStatusChart(
@@ -492,7 +619,9 @@ function updateStatusChart(
     pendingTasks
 ) {
     const chartCanvas =
-        document.getElementById("statusChart");
+        document.getElementById(
+            "statusChart"
+        );
 
     if (!chartCanvas) {
         return;
@@ -502,96 +631,135 @@ function updateStatusChart(
         statusChart.destroy();
     }
 
-    statusChart = new Chart(chartCanvas, {
-        type: "doughnut",
-        data: {
-            labels: [
-                "Completed",
-                "Pending"
-            ],
-            datasets: [
-                {
-                    data: [
-                        completedTasks,
-                        pendingTasks
+    statusChart =
+        new Chart(
+            chartCanvas,
+            {
+                type: "doughnut",
+
+                data: {
+                    labels: [
+                        "Completed Sessions",
+                        "Upcoming Sessions"
+                    ],
+
+                    datasets: [
+                        {
+                            data: [
+                                completedTasks,
+                                pendingTasks
+                            ]
+                        }
                     ]
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    position: "bottom"
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio:
+                        false,
+
+                    plugins: {
+                        legend: {
+                            position:
+                                "bottom"
+                        }
+                    }
                 }
             }
-        }
-    });
+        );
 }
 
 /* =========================================
-   Category Distribution Chart
+   Course Distribution Chart
 ========================================= */
 
 function updateCategoryChart() {
     const chartCanvas =
-        document.getElementById("categoryChart");
+        document.getElementById(
+            "categoryChart"
+        );
 
     if (!chartCanvas) {
         return;
     }
 
     const categoryDistribution =
-        tasks.reduce((result, task) => {
-            const category =
-                task.category || "Uncategorized";
+        tasks.reduce(
+            (result, task) => {
+                const category =
+                    task.category ||
+                    "Uncategorized";
 
-            result[category] =
-                (result[category] || 0) + 1;
+                result[category] =
+                    (
+                        result[category] ||
+                        0
+                    ) + 1;
 
-            return result;
-        }, {});
+                return result;
+            },
+            {}
+        );
 
     const categoryLabels =
-        Object.keys(categoryDistribution);
+        Object.keys(
+            categoryDistribution
+        );
 
     const categoryValues =
-        Object.values(categoryDistribution);
+        Object.values(
+            categoryDistribution
+        );
 
     if (categoryChart) {
         categoryChart.destroy();
     }
 
-    categoryChart = new Chart(chartCanvas, {
-        type: "bar",
-        data: {
-            labels: categoryLabels,
-            datasets: [
-                {
-                    label: "Number of Tasks",
-                    data: categoryValues
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        precision: 0
+    categoryChart =
+        new Chart(
+            chartCanvas,
+            {
+                type: "bar",
+
+                data: {
+                    labels:
+                        categoryLabels,
+
+                    datasets: [
+                        {
+                            label:
+                                "Number of Study Plans",
+
+                            data:
+                                categoryValues
+                        }
+                    ]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio:
+                        false,
+
+                    scales: {
+                        y: {
+                            beginAtZero:
+                                true,
+
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    },
+
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
                     }
                 }
-            },
-            plugins: {
-                legend: {
-                    display: false
-                }
             }
-        }
-    });
+        );
 }
 
 /* =========================================
@@ -603,9 +771,14 @@ function formatDate(value) {
         return "Not set";
     }
 
-    const date = new Date(value);
+    const date =
+        new Date(value);
 
-    if (Number.isNaN(date.getTime())) {
+    if (
+        Number.isNaN(
+            date.getTime()
+        )
+    ) {
         return "Invalid date";
     }
 
@@ -620,7 +793,10 @@ function isTaskOverdue(task) {
         return false;
     }
 
-    return new Date(task.dueDate) < new Date();
+    return (
+        new Date(task.dueDate) <
+        new Date()
+    );
 }
 
 function isValidEmail(email) {
@@ -630,15 +806,19 @@ function isValidEmail(email) {
 }
 
 function escapeHtml(value) {
-    const div = document.createElement("div");
+    const div =
+        document.createElement("div");
 
-    div.textContent = value ?? "";
+    div.textContent =
+        value ?? "";
 
     return div.innerHTML;
 }
 
 function escapeAttribute(value) {
-    return String(value ?? "")
+    return String(
+        value ?? ""
+    )
         .replace(/&/g, "&amp;")
         .replace(/"/g, "&quot;")
         .replace(/</g, "&lt;")

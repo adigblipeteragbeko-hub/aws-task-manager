@@ -3,26 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AWS Task Manager</title>
+
+    <title>AWS Study Planner</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="container">
-    <h1>AWS Task Manager</h1>
-    <p class="subtitle">Advanced Task Management System</p>
+    <h1>AWS Study Planner</h1>
+
+    <p class="subtitle">
+        Cloud-Based Study Planning and Reminder System
+    </p>
 
     <div class="form-box">
         <input
             type="text"
             id="taskInput"
-            placeholder="Enter task title"
+            placeholder="Enter study topic, assignment or exam"
         >
 
         <select id="categoryInput">
-            <option value="Work">Work</option>
-            <option value="Academic">Academic</option>
-            <option value="Personal">Personal</option>
+            <option value="Programming">Programming</option>
+            <option value="Database">Database</option>
+            <option value="Networking">Networking</option>
+            <option value="Cloud Computing">Cloud Computing</option>
+            <option value="Artificial Intelligence">
+                Artificial Intelligence
+            </option>
         </select>
 
         <select id="priorityInput">
@@ -32,14 +41,18 @@
         </select>
 
         <div class="date-fields">
-            <label for="dueDateInput">Due date and time</label>
+            <label for="dueDateInput">
+                Study date and time
+            </label>
 
             <input
                 type="datetime-local"
                 id="dueDateInput"
             >
 
-            <label for="reminderDateInput">Reminder date and time</label>
+            <label for="reminderDateInput">
+                Study reminder date and time
+            </label>
 
             <input
                 type="datetime-local"
@@ -48,21 +61,25 @@
         </div>
 
         <div class="collaboration-box">
-            <label for="sharedWithInput">Share task with</label>
+            <label for="sharedWithInput">
+                Share study plan with
+            </label>
 
             <input
                 type="email"
                 id="sharedWithInput"
-                placeholder="Enter collaborator email"
+                placeholder="Enter study partner email"
             >
 
             <small>
-                Enter the email address of the person you want to share this task with.
+                Enter the email address of the study partner you want to share this plan with.
             </small>
         </div>
 
         <div class="file-upload-box">
-            <label for="fileInput">Attach a file</label>
+            <label for="fileInput">
+                Upload study material
+            </label>
 
             <input
                 type="file"
@@ -71,59 +88,71 @@
             >
 
             <small>
-                Allowed file types: PDF, PNG, JPG and JPEG
+                Upload lecture notes, assignment sheets or reference materials.
+                Allowed file types: PDF, PNG, JPG and JPEG.
             </small>
 
             <p id="fileStatus"></p>
         </div>
 
-        <button onclick="addTask()">Add Task</button>
+        <button onclick="addTask()">
+            Add Study Plan
+        </button>
     </div>
 
     <div class="filter-box">
-        <label for="filterCategory">Filter by Category:</label>
+        <label for="filterCategory">
+            Filter by Course:
+        </label>
 
-        <select id="filterCategory" onchange="displayTasks()">
-            <option value="All">All</option>
-            <option value="Work">Work</option>
-            <option value="Academic">Academic</option>
-            <option value="Personal">Personal</option>
+        <select
+            id="filterCategory"
+            onchange="displayTasks()"
+        >
+            <option value="All">All Courses</option>
+            <option value="Programming">Programming</option>
+            <option value="Database">Database</option>
+            <option value="Networking">Networking</option>
+            <option value="Cloud Computing">Cloud Computing</option>
+            <option value="Artificial Intelligence">
+                Artificial Intelligence
+            </option>
         </select>
     </div>
 
     <div class="dashboard-section">
-        <h2>Task Dashboard</h2>
+        <h2>Study Planner Dashboard</h2>
 
         <div class="dashboard-cards">
             <div class="summary-card">
-                <h3>Total Tasks</h3>
+                <h3>Total Study Plans</h3>
                 <p id="totalTasks">0</p>
             </div>
 
             <div class="summary-card">
-                <h3>Completed</h3>
+                <h3>Completed Sessions</h3>
                 <p id="completedTasks">0</p>
             </div>
 
             <div class="summary-card">
-                <h3>Pending</h3>
+                <h3>Upcoming Sessions</h3>
                 <p id="pendingTasks">0</p>
             </div>
 
             <div class="summary-card">
-                <h3>Completion Rate</h3>
+                <h3>Study Progress</h3>
                 <p id="completionRate">0%</p>
             </div>
         </div>
 
         <div class="chart-section">
             <div class="chart-box">
-                <h3>Completed vs Pending</h3>
+                <h3>Completed vs Upcoming</h3>
                 <canvas id="statusChart"></canvas>
             </div>
 
             <div class="chart-box">
-                <h3>Category Distribution</h3>
+                <h3>Course Distribution</h3>
                 <canvas id="categoryChart"></canvas>
             </div>
         </div>
@@ -134,5 +163,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="script.js"></script>
+
 </body>
 </html>

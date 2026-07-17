@@ -119,3 +119,152 @@ button:hover{
     font-size: 13px;
     color: #232f3e;
 }
+/* ===============================
+   Due Dates & Collaboration
+=================================*/
+
+.date-fields,
+.collaboration-box {
+    width: 90%;
+    margin: 10px auto;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #f8f9fa;
+}
+
+.date-fields label,
+.collaboration-box label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #232F3E;
+}
+
+.date-fields input,
+.collaboration-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+}
+
+.collaboration-box small {
+    display: block;
+    color: #666;
+    font-size: 12px;
+}
+
+/* ===============================
+   Dashboard
+=================================*/
+
+.dashboard-section {
+    margin: 30px 0;
+}
+
+.dashboard-section h2 {
+    text-align: center;
+    color: #232F3E;
+    margin-bottom: 20px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: white;
+    border-left: 5px solid #FF9900;
+    border-radius: 8px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,.1);
+}
+
+.summary-card h3 {
+    margin: 0;
+    color: #232F3E;
+    font-size: 15px;
+}
+
+.summary-card p {
+    font-size: 28px;
+    margin-top: 10px;
+    color: #FF9900;
+    font-weight: bold;
+}
+
+/* ===============================
+   Charts
+=================================*/
+
+.chart-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.chart-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.1);
+}
+
+.chart-box h3 {
+    text-align: center;
+    color: #232F3E;
+}
+
+canvas {
+    width: 100% !important;
+    max-height: 280px;
+}
+
+/* ===============================
+   Task Card Enhancements
+=================================*/
+
+.task-card p {
+    margin: 6px 0;
+    color: #444;
+}
+
+.task-card strong {
+    color: #232F3E;
+}
+
+/* ===============================
+   Responsive Layout
+=================================*/
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chart-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+.overdue-badge {
+    background: #dc3545;
+    color: white;
+}

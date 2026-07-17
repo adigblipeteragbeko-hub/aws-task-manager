@@ -31,6 +31,36 @@
             <option value="Low">Low Priority</option>
         </select>
 
+        <div class="date-fields">
+            <label for="dueDateInput">Due date and time</label>
+
+            <input
+                type="datetime-local"
+                id="dueDateInput"
+            >
+
+            <label for="reminderDateInput">Reminder date and time</label>
+
+            <input
+                type="datetime-local"
+                id="reminderDateInput"
+            >
+        </div>
+
+        <div class="collaboration-box">
+            <label for="sharedWithInput">Share task with</label>
+
+            <input
+                type="email"
+                id="sharedWithInput"
+                placeholder="Enter collaborator email"
+            >
+
+            <small>
+                Enter the email address of the person you want to share this task with.
+            </small>
+        </div>
+
         <div class="file-upload-box">
             <label for="fileInput">Attach a file</label>
 
@@ -61,9 +91,48 @@
         </select>
     </div>
 
+    <div class="dashboard-section">
+        <h2>Task Dashboard</h2>
+
+        <div class="dashboard-cards">
+            <div class="summary-card">
+                <h3>Total Tasks</h3>
+                <p id="totalTasks">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Completed</h3>
+                <p id="completedTasks">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Pending</h3>
+                <p id="pendingTasks">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Completion Rate</h3>
+                <p id="completionRate">0%</p>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <div class="chart-box">
+                <h3>Completed vs Pending</h3>
+                <canvas id="statusChart"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h3>Category Distribution</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+    </div>
+
     <div id="taskList"></div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
